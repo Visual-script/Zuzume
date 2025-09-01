@@ -1,0 +1,40 @@
+-- ScreenGui setup
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "ZuzumeHub"
+ScreenGui.Parent = game.Players.LocalPlayer:WaitForChild("PlayerGui")
+
+-- Frame (background of bar)
+local Frame = Instance.new("Frame")
+Frame.Size = UDim2.new(0, 400, 0, 40)
+Frame.Position = UDim2.new(0.5, -200, 0.5, -20)
+Frame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+Frame.Parent = ScreenGui
+
+-- Loading bar
+local Bar = Instance.new("Frame")
+Bar.Size = UDim2.new(0, 0, 1, 0)
+Bar.BackgroundColor3 = Color3.fromRGB(0, 170, 255)
+Bar.Parent = Frame
+
+-- Text label
+local Label = Instance.new("TextLabel")
+Label.Size = UDim2.new(1, 0, 1, 0)
+Label.BackgroundTransparency = 1
+Label.TextColor3 = Color3.fromRGB(255, 255, 255)
+Label.Font = Enum.Font.SourceSansBold
+Label.TextSize = 24
+Label.Text = "Loading... 0/100"
+Label.Parent = Frame
+
+-- Loading logic
+local function StartLoading(speed) -- speed = how fast it fills
+	for i = 0, 100 do
+		Bar.Size = UDim2.new(i/100, 0, 1, 0)
+		Label.Text = "Loading... " .. i .. "/100"
+		wait(speed) -- adjust: smaller = faster, bigger = slower
+	end
+	Label.Text = "Done!"
+end
+
+-- Example usage
+StartLoading(0.05) -- try 0.01 for faster, 0.1 for slower
